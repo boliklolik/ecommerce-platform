@@ -36,4 +36,4 @@ javac *.java
 java Main
 ```
 
-Author: YOUR NAME, group YOUR GROUP
+Author: Sarsimbayev Bolat, group ST-2606
