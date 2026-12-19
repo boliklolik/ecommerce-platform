@@ -22,18 +22,6 @@ E-commerce Platform: Product, Shopper, Order.
 - methods (pay, checkout, getTotal, isCheaperThan, isMoreExpensiveThan, hasMoreMoneyThan, ...)
 - toString()
 - objects created in main, printed to console and compared (==, isCheaperThan, isMoreExpensiveThan, hasMoreMoneyThan)
-
-## How to run
-
-1. Open the folder in IntelliJ IDEA (File -> Open).
-2. Open src/Main.java and press the green Run button.
-
-Or from the terminal (JDK required):
-
-```
-cd src
-javac *.java
-java Main
 ```
 
 Author: Sarsimbayev Bolat, group ST-2606
