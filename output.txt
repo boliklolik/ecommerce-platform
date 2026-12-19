@@ -1,79 +1,33 @@
-=== 1. Products ===
-Product{id=1, name=Laptop Pro 14, category=Electronics, price=450000.0, stock=3}
-Product{id=2, name=Smartphone X, category=Electronics, price=320000.0, stock=5}
-Product{id=3, name=Wireless Mouse, category=Accessories, price=8500.0, stock=1}
-Product{id=4, name=Notebook A5, category=General, price=1200.0, stock=50}
-
-=== 2. Shoppers ===
-Shopper{id=1, name=Aigerim, email=aigerim@mail.kz, balance=600000.0, spent=0.0, vip=false}
-Shopper{id=2, name=Timur, email=timur@mail.kz, balance=50000.0, spent=0.0, vip=false}
-Shopper{id=3, name=Dana, email=dana@mail.kz, balance=800000.0, spent=0.0, vip=false}
-
-=== 3. Getters, setters, validation ===
-Laptop price before: 450000.0
-Laptop price after setPrice: 430000.0
-Smartphone after 10 percent discount: 288000.00 KZT
-Price -5.0 rejected: it must be positive
-E-mail timur.mail.kz rejected: it must contain @
-Timur's e-mail is still timur@mail.kz
-
-=== 4. Orders ===
-Order #1000 | Aigerim | NEW
-   Laptop Pro 14 x1  430000.00 KZT
-   Wireless Mouse x1  8500.00 KZT
-   Notebook A5 x3  3600.00 KZT
-   Total: 442100.00 KZT | ship to: Astana, Kabanbay Batyr 1
-
-Aigerim pays:
-  checkout -> true
-Order #1000 | Aigerim | PAID
-   Laptop Pro 14 x1  430000.00 KZT
-   Wireless Mouse x1  8500.00 KZT
-   Notebook A5 x3  3600.00 KZT
-   Total: 442100.00 KZT | ship to: Astana, Kabanbay Batyr 1
-
-Timur pays (the mouse was sold to Aigerim):
-  ! Order #1001: Wireless Mouse is no longer available
-  checkout -> false
-
-Timur tries to buy a smartphone with 50000 KZT:
-  ! Order #1002: Timur cannot pay 288000.00 KZT (balance 50000.00 KZT)
-  checkout -> false
-
-Dana buys 2 smartphones:
-  checkout -> true
-Order #1003 | Dana | PAID
-   Smartphone X x2  576000.00 KZT
-   Total: 576000.00 KZT | ship to: Astana, Mangilik El 12
-
-Timur buys 2 notebooks, then cancels:
-  after payment: balance 47600.00 KZT, notebooks in stock: 45
-  after cancel:  balance 50000.00 KZT, notebooks in stock: 47
-  ! Order #1004 is already cancelled
-  second cancel -> false
-
-=== 5. Comparing objects ===
-laptop == sameLaptop:  true
+--- Before checkout ---
+Product{name=Laptop, price=450000.0, stock=3}
+Product{name=Mouse, price=8500.0, stock=1}
+Product{name=Notebook, price=1200.0, stock=50}
+Shopper{name=Aigerim, balance=600000.0}
+Shopper{name=Timur, balance=10000.0}
+Shopper{name=Dana, balance=100000.0}
+Order{shopper=Aigerim, product=Laptop, quantity=1, total=450000.0, paid=false}
+Order{shopper=Timur, product=Laptop, quantity=2, total=900000.0, paid=false}
+Order{shopper=Dana, product=Notebook, quantity=10, total=12000.0, paid=false}
+--- Checkout ---
+Aigerim paid: true
+Timur paid: false
+Dana paid: true
+--- After checkout ---
+Product{name=Laptop, price=450000.0, stock=2}
+Product{name=Mouse, price=8500.0, stock=1}
+Product{name=Notebook, price=1200.0, stock=40}
+Shopper{name=Aigerim, balance=150000.0}
+Shopper{name=Timur, balance=10000.0}
+Shopper{name=Dana, balance=88000.0}
+Order{shopper=Aigerim, product=Laptop, quantity=1, total=450000.0, paid=true}
+Order{shopper=Timur, product=Laptop, quantity=2, total=900000.0, paid=false}
+Order{shopper=Dana, product=Notebook, quantity=10, total=12000.0, paid=true}
+--- Comparing objects ---
+laptop == sameLaptop: true
 laptop == otherLaptop: false
-laptop cheaper than phone? false
-mouse cheaper than phone?  true
-price difference laptop/phone: 142000.00 KZT
-Most expensive product: Laptop Pro 14
-order4 more expensive than order1? true
-All orders:
-  Order #1000 [PAID] Aigerim, 5 item(s), total 442100.0 KZT
-  Order #1001 [NEW] Timur, 2 item(s), total 9700.0 KZT
-  Order #1002 [NEW] Timur, 1 item(s), total 288000.0 KZT
-  Order #1003 [PAID] Dana, 2 item(s), total 576000.0 KZT
-  Order #1004 [CANCELLED] Timur, 2 item(s), total 2400.0 KZT
-Dana spent more than Aigerim? true
-Top shopper: Dana
-  Shopper{id=1, name=Aigerim, email=aigerim@mail.kz, balance=157900.0, spent=442100.0, vip=false}
-  Shopper{id=2, name=Timur, email=timur@mail.kz, balance=50000.0, spent=0.0, vip=false}
-  Shopper{id=3, name=Dana, email=dana@mail.kz, balance=224000.0, spent=576000.0, vip=true}
-
-=== 6. Stock after all orders ===
-Product{id=1, name=Laptop Pro 14, category=Electronics, price=430000.0, stock=2}
-Product{id=2, name=Smartphone X, category=Electronics, price=288000.0, stock=3}
-Product{id=3, name=Wireless Mouse, category=Accessories, price=8500.0, stock=0}
-Product{id=4, name=Notebook A5, category=General, price=1200.0, stock=47}
+laptop cheaper than mouse: false
+mouse cheaper than notebook: false
+order2 more expensive than order1: true
+order3 more expensive than order1: false
+Aigerim has more money than Dana: true
+Timur has more money than Dana: false
